@@ -21,8 +21,8 @@
   color-scheme: light;
   --ink: #243044; --ink-muted: #3a4658; --text-muted: #5c6670;
   --text-primary: #243044; --text-secondary: #3a4658;
-  --plane: #fff; --surface-1: #fff; --surface-2: #f4f3ef; --surface-pearl: #fff;
-  --hairline: #ddd6c8; --border: #ddd6c8; --gridline: #ebe6da; --baseline: #ddd6c8;
+  --plane: #fff; --surface-1: #fff; --surface-2: #f4f5f7; --surface-pearl: #fff;
+  --hairline: #d9dce2; --border: #d9dce2; --gridline: #e9ebef; --baseline: #d9dce2;
   --accent: #c45c48; --accent-focus: #5a3550;
   --navy: #5a3550; --navy-2: #6c4562; --gold: #d4a45a; --gold-strong: #e0b56e;
   --on-navy: #f4f2eb; --on-navy-muted: #ddc9d6; --sage: #3f5340; --on-dark: #f4f2eb;
@@ -151,6 +151,26 @@ header.page-head .tagline a:hover { color: var(--gold); }
   header.page-head h1 { font-size: 1.6rem; }
   .section-title { font-size: 1.3rem; }
 }
+
+/* 조회 조건 접기 — 조건 줄과 검색창을 한 구역으로 묶어 기본은 접어 둔다. 걸린 조건은 제목 옆에 요약으로 보인다. */
+details.query-fold { margin: 0 0 14px; border: var(--bw) solid var(--hairline); border-radius: var(--r-box); background: var(--surface-1); }
+details.query-fold > summary { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline;
+  font-size: var(--t-sm); font-weight: 700; color: var(--ink); }
+details.query-fold > summary::-webkit-details-marker { display: none; }
+details.query-fold > summary::before, summary.tri::before { content: ""; flex: 0 0 auto; align-self: center; width: 0; height: 0;
+  border-left: 6px solid var(--text-muted); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transition: transform .12s; }
+details.query-fold[open] > summary::before, details[open] > summary.tri::before { transform: rotate(90deg); }
+details.query-fold > summary .qf-state { font-weight: 500; color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.query-fold > summary .qf-state.on { color: var(--navy); font-weight: 650; }
+details.query-fold > .qf-body { padding: 4px 14px 12px; border-top: 1px solid var(--gridline); }
+/* 연도별 접기(라이브러리·연구 목록): 올해만 펼치고 지난 해는 "2025년 1,293" 한 줄. 안에는 달별 묶음이 그대로 들어간다 */
+details.year-fold { border-top: var(--bw) solid var(--hairline); }
+details.year-fold:last-of-type { border-bottom: var(--bw) solid var(--hairline); }
+details.year-fold > summary { list-style: none; cursor: pointer; padding: 12px 0; display: flex; gap: 10px; align-items: baseline;
+  font-size: var(--t-xl); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; scroll-margin-top: 56px; }
+details.year-fold > summary::-webkit-details-marker { display: none; }
+details.year-fold > summary .muted { font-size: var(--t-sm); font-weight: 500; color: var(--text-muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+details.year-fold > .yf-body { padding: 0 0 14px; }
 /* 지면 토큰·전역 메뉴·머리띠·검색창·바닥글은 ai-safety-common/aisafety_common/chrome.py(BASE_CSS·tokens_css).
    여기는 라이브러리에서 가져온 목록 부품(타임라인·카드·칩 필터·배지·히트맵)만 둔다. */
 .viz-root {
@@ -542,7 +562,7 @@ button.filter-chip.topic-chip .n {
 .map-wrap .lab rect { fill:rgba(14,11,32,.55); stroke:rgba(232,228,255,.22) }
 .map-wrap .lab text { fill:#ece8ff; font-size:var(--t-micro); font-weight:600; letter-spacing:.2px }
 .map-wrap .lab.on rect, .map-wrap .lab:hover rect { fill:rgba(243,200,106,.92); stroke:#f3c86a } .map-wrap .lab.on text, .map-wrap .lab:hover text { fill:#1a1636 }
-.tip { background:#fffcf6 !important; color:var(--ink) !important } .tip .m { opacity:.7 }
+.tip { background:#fafafb !important; color:var(--ink) !important } .tip .m { opacity:.7 }
 .pnote { font-weight:400; color:var(--text-muted); margin-left:4px }
 /* 넓은 화면: 지도·패널 모두 600px 고정, 지도는 그 안에서 비율 유지 */
 @media (min-width: 901px) { .map-wrap { height:600px } .map-wrap svg { height:100% } .panel-box { height:600px } }
@@ -557,7 +577,7 @@ button.filter-chip.topic-chip .n {
 .tk { display:inline-flex; align-items:center; gap:5px; margin-right:10px; color:var(--text-secondary) }
 .tk i, .pkey i { width:10px; height:10px; border-radius:50%; display:inline-block }
 i.ring { background:transparent !important; border:2px solid #eb6834; width:10px; height:10px; border-radius:50%; display:inline-block }
-.panel { background:linear-gradient(180deg, var(--surface-1), color-mix(in srgb, var(--surface-1) 70%, #efe8d8)); border:1px solid var(--hairline);
+.panel { background:linear-gradient(180deg, var(--surface-1), color-mix(in srgb, var(--surface-1) 70%, #e0e2e7)); border:1px solid var(--hairline);
   border-radius:18px; padding:14px 16px; font-size:var(--t-sm); color:var(--text-secondary);
 }
 .panel .ph { font-size:var(--t-md); font-weight:700; color:var(--ink); letter-spacing:-.3px }
@@ -594,7 +614,7 @@ i.ring { background:transparent !important; border:2px solid #eb6834; width:10px
 .lgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:4px 10px }
 /* 한 행: 이름 · 개수 · 위험 분야 리본 · 언어판 칩 — 넘치면 둘째 줄로 */
 .lrow { display:flex; flex-wrap:wrap; align-items:center; gap:3px 5px; padding:4px 8px; border-radius:9px; min-width:0;
-  background:color-mix(in srgb, var(--surface-1) 80%, #efe8d8) }
+  background:color-mix(in srgb, var(--surface-1) 80%, #e0e2e7) }
 .lrow b { font-size:var(--t-xs); color:var(--ink); max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .lrow .n { font-size:var(--t-micro); color:var(--text-muted); margin-right:2px }
 .lrow .rib { font-size:var(--t-micro); padding:0 5px; line-height:1.55 }
@@ -647,11 +667,11 @@ a.pt-row:hover .pt-line { color:var(--sage) }
 </head>
 <body>
 <div class="viz-root">
-<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a class="nav-current" href="index.html">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a href="https://songkyungho.github.io/ai-safety-board/" target="_blank" rel="noopener noreferrer">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a></div><div class="global-nav-right"><span class="nav-current">소개</span><a href="log.html">업데이트</a></div></div></nav>
+<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a class="nav-current" href="index.html">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a href="https://songkyungho.github.io/ai-safety-board/" target="_blank" rel="noopener noreferrer">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer">AI 안전 번역</a></div><div class="global-nav-right"><span class="nav-current">소개</span><a href="log.html">업데이트</a></div></div></nav>
 <header class="page-head"><div class="page-head-inner"><h1>소개</h1><p class="tagline"><span class="head-links"><a href="index.html">전체 목록</a> · <a href="log.html">업데이트</a></span></p></div></header>
 <main class="wrap">
 <div class="about-wrap">
-<p class="about-meta">연구 2,268건 · 벤치마크·데이터셋 661 · 한국어 데이터 185 · 주제 13 · 연구기관 1,404 · 매일 갱신</p>
+<p class="about-meta">연구 2,273건 · 벤치마크·데이터셋 662 · 한국어 데이터 185 · 주제 13 · 연구기관 1,404 · 매일 갱신</p>
 
 <p>AI 안전 연구 논문과 벤치마크, 그 연구를 소개하는 해설 글을 모아 주제 지도와 위험 분야·언어로 정리한 목록입니다.
 같은 연구를 다룬 블로그 해설·보도는 연구 카드 하나로 묶고, 어떤 벤치마크가 어느 언어로 어떻게 옮겨졌는지(원본 → 다른 언어판)를 함께 봅니다.</p>
@@ -702,6 +722,7 @@ a.pt-row:hover .pt-line { color:var(--sage) }
 <li><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener">AI 안전 용어집</a> — 용어와 정의</li>
 <li><a href="https://songkyungho.github.io/ai-safety-board/" target="_blank" rel="noopener">AI 안전 알림판</a> — 행사·학회·교육·채용·펀딩과 국내 공고</li>
 <li><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener">AI 안전 영상 아카이브</a> — 강연·인터뷰·해설 영상</li>
+<li><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener">AI 안전 번역</a> — 주요 문서의 한국어 번역</li>
 </ul>
 </div>
 </main>
