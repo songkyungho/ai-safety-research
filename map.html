@@ -1033,7 +1033,11 @@ new IntersectionObserver(es => es.forEach(en => yn.classList.toggle("hidden", !e
 const qp = new URLSearchParams(location.search);
 Object.keys(F.S).forEach(k => { if (qp.get(k)) F.S[k] = new Set(qp.get(k).split(",")); });
 if (qp.get("ko") === "1") F.ko = true;
+// ?id=<항목 id>: 그 연구 하나만 보이고 그 카드로 내려간다 — 다이제스트 첫 화면의 연구 줄이 이렇게 온다. 원문은 카드 제목.
+// 없는 id(사이트에서 빠진 연구)면 걸지 않고 전체를 보인다.
+if (qp.get("id") && D.byId[qp.get("id")]) F.only = qp.get("id");
 sync(); render();
+if (F.only) { const pk = document.querySelector("#list .event-card.pick"); if (pk) pk.scrollIntoView({block: "center"}); }
 </script>
 <script>
 (function () {
